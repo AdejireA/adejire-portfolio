@@ -51,11 +51,11 @@ export default function Navbar() {
         <div className="hidden items-center gap-6 lg:flex">
           {navLinks.map(({ label, path }) => <Link key={label} to={path} className="nav-link" aria-current={isActive(path) ? "page" : undefined}>{label}</Link>)}
           <DropdownMenu>
-            <DropdownMenuTrigger className={`nav-link inline-flex items-center gap-1 ${isMoreActive ? "text-primary" : ""}`}>More <ChevronDown size={14} aria-hidden="true" /></DropdownMenuTrigger>
+            <DropdownMenuTrigger data-active={isMoreActive} className="nav-link inline-flex items-center gap-1">More <ChevronDown size={14} aria-hidden="true" /></DropdownMenuTrigger>
             <DropdownMenuContent align="end" sideOffset={18} className="w-64 rounded-none p-2">
               {moreLinks.map(({ label, path }) => path ? (
                 <DropdownMenuItem key={label} asChild className="min-h-11"><Link to={path} aria-current={isActive(path) ? "page" : undefined}>{label}</Link></DropdownMenuItem>
-              ) : <DropdownMenuItem key={label} disabled className="min-h-11 flex-col items-start">{label}<span className="text-xs">Not available yet</span></DropdownMenuItem>)}
+              ) : <DropdownMenuItem key={label} disabled className="min-h-11 flex-col items-start">{label}<span className="text-ui">Not available yet</span></DropdownMenuItem>)}
             </DropdownMenuContent>
           </DropdownMenu>
           <CvAction />
@@ -68,7 +68,7 @@ export default function Navbar() {
         <div className="page-shell flex flex-col py-4">
           {[...navLinks, ...moreLinks].map(({ label, path }) => path ? (
             <Link key={label} to={path} onClick={() => setMobileOpen(false)} className="nav-link py-3" aria-current={isActive(path) ? "page" : undefined}>{label}</Link>
-          ) : <span key={label} aria-disabled="true" className="py-3 text-sm text-muted-foreground">{label} <span className="text-xs">— Not available yet</span></span>)}
+          ) : <span key={label} aria-disabled="true" className="py-3 text-ui text-muted-foreground">{label} <span className="text-ui">— Not available yet</span></span>)}
           <div className="mt-4"><CvAction /></div>
         </div>
       </nav>

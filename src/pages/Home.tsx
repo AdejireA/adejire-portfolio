@@ -1,5 +1,6 @@
 import { ArrowRight, ArrowUpRight, Github, Linkedin, Mail, MoveUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
+import HeadingText from "@/components/HeadingText";
 import Layout from "@/components/Layout";
 import portrait from "@/assets/adejire-portrait.webp";
 import { projects } from "@/data/projects";
@@ -21,7 +22,7 @@ export default function Home() {
     <section className="phase1-hero page-shell" aria-labelledby="hero-title">
       <div className="phase1-hero-copy">
         <p className="hero-name">ADEJIRE ADEGITE</p>
-        <p className="hero-discipline">ROBOTICS / EMBEDDED SYSTEMS / EDGE INTELLIGENCE</p>
+        <p className="hero-discipline">ROBOTICS / EMBEDDED SYSTEMS / EDGE&nbsp;INTELLIGENCE</p>
         <h1 id="hero-title">Building towards intelligent machines that work in the <em>real world.</em></h1>
         <p className="hero-intro">Robotics, embedded systems, and machine learning, from experiments to working systems.</p>
         <div className="v2-hero-actions">
@@ -39,7 +40,7 @@ export default function Home() {
       <div className="v2-section-heading"><div><p className="v2-overline">01 / SELECTED WORK</p><h2>Engineering, <i>in practice.</i></h2></div><Link to="/projects" className="v2-text-link">All projects <ArrowUpRight size={16}/></Link></div>
       <div className="v2-project-list">{projects.map((project,index)=><Link to={`/projects/${project.slug}`} className={`v2-project${project.image ? "" : " !grid-cols-1"}`} key={project.slug}>
         {project.image && <div className="v2-project-media"><img src={project.image} alt={project.imageAlt} loading="lazy"/><span className="v2-image-corner">0{index+1} / 03</span></div>}
-        <div className="v2-project-copy"><div className="v2-project-meta">{project.field} <span>{project.year}</span></div><h3>{project.title}</h3><p>{project.summary}</p><div className="v2-project-bottom"><span>{project.stack.slice(0,3).join(" · ")}</span><span className="v2-project-arrow"><MoveUpRight size={19}/></span></div></div>
+        <div className="v2-project-copy"><div className="v2-project-meta">{project.field} <span>{project.year}</span></div><h3><HeadingText>{project.title}</HeadingText></h3><p>{project.summary}</p><div className="v2-project-bottom"><span>{project.stack.slice(0,3).map(item=>item.replace(/ /g,"\u00a0")).join(" / ")}</span><span className="v2-project-arrow"><MoveUpRight size={19}/></span></div></div>
       </Link>)}</div>
     </div></section>
 
@@ -68,7 +69,7 @@ export default function Home() {
       ["01", "Robotics & autonomy", "Navigation, human-in-the-loop control, localisation, and safety behaviour."],
       ["02", "Embedded & cyber-physical systems", "Sensing, firmware, telemetry, and hardware-software integration."],
       ["03", "Edge intelligence", "Machine learning methods evaluated under real compute constraints."],
-    ].map(([num,title,description])=><div className="v2-interest" key={num}><span>{num}</span><div><h3>{title}</h3><p>{description}</p></div><ArrowUpRight size={16}/></div>)}</div></section>
+    ].map(([num,title,description])=><div className="v2-interest" key={num}><span>{num}</span><div><h3><HeadingText>{title}</HeadingText></h3><p>{description}</p></div><ArrowUpRight size={16}/></div>)}</div></section>
 
     <section className="v2-note"><div className="page-shell v2-note-inner"><p className="v2-overline">05 / THE APPROACH</p><blockquote>“A system isn't finished when it runs. I want to know <em>how it behaves when conditions change.</em>”</blockquote><Link to="/research" className="v2-text-link">Research and experiments <ArrowUpRight size={16}/></Link></div></section>
 

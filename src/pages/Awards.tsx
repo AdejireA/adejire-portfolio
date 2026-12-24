@@ -70,31 +70,31 @@ const Awards = () => {
   <Layout>
     <section className="page-shell pb-10 pt-14 md:pb-14 md:pt-20">
       <p className="eyebrow mb-4">Awards & Recognition</p>
-      <h1 className="max-w-3xl text-4xl leading-tight md:text-5xl">Recognition along the way.</h1>
-      <p className="mt-5 max-w-2xl leading-7 text-muted-foreground">
+      <h1 className="max-w-3xl">Recognition along the way.</h1>
+      <p className="mt-5 max-w-2xl text-body text-muted-foreground">
         Selected competition results and recognitions from engineering, research, and creative work.
       </p>
 
       {years.map((year) => (
         <div key={year} className="mt-12 first:mt-10">
-          <p className="font-mono text-xs uppercase tracking-[0.1em] text-primary">{year}</p>
+          <p className="font-mono text-label uppercase tracking-[0.08em] text-primary">{year}</p>
           <div className="mt-5 border-t border-border">
             {awards
               .filter((award) => award.year === year)
               .map((award) => (
                 <article key={award.id} className="grid gap-3 border-b border-border py-7 sm:grid-cols-[140px_minmax(0,1fr)] sm:gap-8">
                   <p
-                    className="font-mono text-xs leading-5 text-muted-foreground"
+                    className="font-mono text-label text-muted-foreground"
                     title={award.organizerFull}
                     aria-label={award.organizerFull}
                   >
                     {award.organizerShort}
                   </p>
                   <div>
-                    <h2 className="text-xl font-semibold text-foreground">{award.title}</h2>
-                    <p className="mt-1 text-sm text-muted-foreground">{award.event}</p>
-                    <p className="mt-4 max-w-2xl text-sm leading-6 text-muted-foreground">{award.description}</p>
-                    <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.08em] text-muted-foreground">
+                    <h2 className="text-foreground">{award.title}</h2>
+                    <p className="mt-1 text-body text-muted-foreground">{award.event}</p>
+                    <p className="mt-4 max-w-2xl text-body text-muted-foreground">{award.description}</p>
+                    <p className="mt-4 text-ui text-muted-foreground">
                       Project: <span className="text-foreground">{award.project}</span>
                     </p>
                     <a

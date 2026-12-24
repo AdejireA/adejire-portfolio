@@ -21,10 +21,10 @@ const About = () => {
   <Layout>
     <section className="page-shell pb-10 pt-14 md:pb-14 md:pt-20">
       <p className="eyebrow mb-4">About</p>
-      <h1 className="max-w-3xl text-4xl leading-tight md:text-5xl">About Adejire</h1>
+      <h1 className="max-w-3xl">About Adejire</h1>
 
       <div className="mt-8 grid gap-12 md:grid-cols-[minmax(0,1.2fr)_minmax(220px,0.8fr)] md:gap-20">
-        <div className="space-y-5 text-[15px] leading-7 text-muted-foreground">
+        <div className="space-y-5 text-body text-muted-foreground">
           <p>
             I am Adejire Adegite, an Electrical and Electronics Engineering student at the Federal University of Technology, Akure, with interests in robotics, embedded systems, autonomous systems, and machine learning.
           </p>
@@ -39,11 +39,11 @@ const About = () => {
         <aside className="h-fit space-y-10 border-l border-border pl-5">
           <div>
             <p className="eyebrow mb-5">At a glance</p>
-            <dl className="space-y-5 text-sm">
-              <div><dt className="text-muted-foreground">Education</dt><dd className="mt-1 text-foreground">B.Eng. Electrical & Electronics Engineering (in view)</dd></div>
-              <div><dt className="text-muted-foreground">University</dt><dd className="mt-1 text-foreground">Federal University of Technology, Akure</dd></div>
-              <div><dt className="text-muted-foreground">Based in</dt><dd className="mt-1 text-foreground">Akure, Nigeria</dd></div>
-              <div><dt className="text-muted-foreground">Currently exploring</dt><dd className="mt-1 text-foreground">C++ · ROS 2 · Machine learning foundations</dd></div>
+            <dl className="space-y-5 text-body">
+              <div><dt className="text-ui text-muted-foreground">Education</dt><dd className="mt-1 text-foreground">B.Eng. Electrical & Electronics Engineering (in view)</dd></div>
+              <div><dt className="text-ui text-muted-foreground">University</dt><dd className="mt-1 text-foreground">Federal University of Technology, Akure</dd></div>
+              <div><dt className="text-ui text-muted-foreground">Based in</dt><dd className="mt-1 text-foreground">Akure, Nigeria</dd></div>
+              <div><dt className="text-ui text-muted-foreground">Currently exploring</dt><dd className="mt-1 text-foreground">C++ · ROS 2 · Machine learning foundations</dd></div>
             </dl>
           </div>
 
