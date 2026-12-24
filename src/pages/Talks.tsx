@@ -59,8 +59,8 @@ const Talks = () => {
   <Layout>
     <section className="page-shell py-14 md:py-20">
       <p className="eyebrow mb-4">Talks & Events</p>
-      <h1 className="max-w-3xl text-4xl leading-tight md:text-5xl">Sharing what I learn.</h1>
-      <p className="mt-5 max-w-2xl leading-7 text-muted-foreground">
+      <h1 className="max-w-3xl">Sharing what I learn.</h1>
+      <p className="mt-5 max-w-2xl text-body text-muted-foreground">
         Workshops, panels, and technical sessions with enough detail to be useful: the occasion, the role, and what was covered.
       </p>
 
@@ -81,30 +81,30 @@ const Talks = () => {
               />
             )}
             <div className="flex flex-col justify-center">
-              <div className="flex flex-wrap items-center gap-3 font-mono text-[11px] uppercase tracking-[0.1em] text-muted-foreground">
+              <div className="flex flex-wrap items-center gap-3 font-mono text-label uppercase tracking-[0.08em] text-muted-foreground">
                 <span>{talk.date}</span>
-                <span>·</span>
+                <span>/</span>
                 <span className="text-primary">{talk.role}</span>
                 {talk.location && (
                   <>
-                    <span>·</span>
+                    <span>/</span>
                     <span>{talk.location}</span>
                   </>
                 )}
               </div>
-              <h2 className="mt-3 text-xl">{talk.event}</h2>
+              <h2 className="mt-3">{talk.event}</h2>
               {talk.title && (
-                <p className="mt-2 text-sm font-medium text-foreground">{talk.title}</p>
+                <p className="mt-2 text-body font-bold text-foreground">{talk.title}</p>
               )}
               {talk.organiser && (
-                <p className="mt-1 text-xs text-muted-foreground">Organised by {talk.organiser}</p>
+                <p className="mt-1 text-ui text-muted-foreground">Organised by {talk.organiser}</p>
               )}
-              <p className="mt-4 max-w-xl text-sm leading-6 text-muted-foreground">{talk.description}</p>
+              <p className="mt-4 max-w-xl text-body text-muted-foreground">{talk.description}</p>
               {talk.details && (
-                <ul className="mt-4 space-y-2 text-sm leading-6 text-muted-foreground">
+                <ul className="mt-4 space-y-2 text-body text-muted-foreground">
                   {talk.details.map((item) => (
                     <li key={item} className="flex gap-3">
-                      <span className="mt-[9px] h-1 w-1 shrink-0 rounded-full bg-primary" aria-hidden="true" />
+                      <span className="mt-[12px] h-1 w-1 shrink-0 rounded-full bg-primary" aria-hidden="true" />
                       <span>{item}</span>
                     </li>
                   ))}

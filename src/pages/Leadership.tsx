@@ -65,21 +65,21 @@ const Leadership = () => {
   <Layout>
     <section className="page-shell py-14 md:py-20">
       <p className="eyebrow mb-4">Leadership &amp; Community</p>
-      <h1 className="max-w-3xl text-4xl leading-tight md:text-5xl">Positions, initiatives and mentorship.</h1>
-      <p className="mt-5 max-w-2xl leading-7 text-muted-foreground">
+      <h1 className="max-w-3xl">Positions, initiatives and mentorship.</h1>
+      <p className="mt-5 max-w-2xl text-body text-muted-foreground">
         Dates and figures below are drawn from IEEE FUTA Student Branch records and corroborating correspondence.
       </p>
 
       <div className="mt-12 border-t border-border">
         {leadership.map((entry) => (
           <article key={entry.id} className="grid gap-3 border-b border-border py-7 sm:grid-cols-[180px_minmax(0,1fr)] sm:gap-8">
-            <p className="font-mono text-xs text-muted-foreground">{entry.period}</p>
+            <p className="font-mono text-label text-muted-foreground">{entry.period}</p>
             <div>
-              <h2 className="text-lg">{entry.role} <span className="text-muted-foreground">· {entry.organization}</span></h2>
-              <ul className="mt-3 max-w-3xl space-y-2 text-sm leading-6 text-muted-foreground">
+              <h2>{entry.role} <span className="text-muted-foreground">· {entry.organization}</span></h2>
+              <ul className="mt-3 max-w-3xl space-y-2 text-body text-muted-foreground">
                 {entry.contributions.map((item) => (
                   <li key={item} className="flex gap-3">
-                    <span className="mt-[9px] h-1 w-1 shrink-0 rounded-full bg-primary" aria-hidden="true" />
+                    <span className="mt-[12px] h-1 w-1 shrink-0 rounded-full bg-primary" aria-hidden="true" />
                     <span>{item}</span>
                   </li>
                 ))}

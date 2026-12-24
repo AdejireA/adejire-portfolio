@@ -35,8 +35,8 @@ const Writing = () => {
     <Layout>
       <section className="page-shell py-14 md:py-20">
         <p className="eyebrow mb-4">Writing</p>
-        <h1 className="max-w-3xl text-4xl leading-tight md:text-5xl">Writing</h1>
-        <p className="mt-5 max-w-2xl leading-7 text-muted-foreground">
+        <h1 className="max-w-3xl">Writing</h1>
+        <p className="mt-5 max-w-2xl text-body text-muted-foreground">
           Technical ideas, research notes, experiments, and reflections from building and learning.
         </p>
 
@@ -47,7 +47,7 @@ const Writing = () => {
               type="button"
               onClick={() => setActiveFilter(filter)}
               aria-pressed={activeFilter === filter}
-              className={`rounded-full border px-4 py-1.5 font-mono text-[11px] uppercase tracking-[0.08em] transition-colors ${
+              className={`rounded-full border px-4 py-1.5 font-mono text-label uppercase tracking-[0.08em] transition-colors ${
                 activeFilter === filter
                   ? "border-primary bg-primary text-primary-foreground"
                   : "border-border text-muted-foreground hover:border-primary hover:text-primary"
@@ -60,13 +60,13 @@ const Writing = () => {
 
         {publishedArticles.length === 0 ? (
           <div className="mt-12 border-t border-border py-10">
-            <p className="max-w-xl text-sm leading-6 text-muted-foreground">
+            <p className="max-w-xl text-body text-muted-foreground">
               Nothing published yet. This space will hold technical articles, research notes, project logs, and essays.
             </p>
           </div>
         ) : visibleArticles.length === 0 ? (
           <div className="mt-12 border-t border-border py-10">
-            <p className="max-w-xl text-sm leading-6 text-muted-foreground">
+            <p className="max-w-xl text-body text-muted-foreground">
               No {activeFilter} published yet.
             </p>
           </div>
@@ -89,14 +89,14 @@ const Writing = () => {
                   </div>
                 ) : null}
                 <div className={`flex flex-1 flex-col p-5 ${article.coverImage ? "" : "justify-center"}`}>
-                  <p className="font-mono text-[10px] uppercase tracking-[0.1em] text-primary">{article.category}</p>
-                  <h2 className="mt-3 text-lg leading-snug text-foreground transition-colors group-hover:text-primary">
+                  <p className="font-mono text-label uppercase tracking-[0.08em] text-primary">{article.category}</p>
+                  <h2 className="mt-3 text-foreground transition-colors group-hover:text-primary">
                     {article.title}
                   </h2>
-                  <p className="mt-2 line-clamp-3 text-sm leading-6 text-muted-foreground">{article.description}</p>
-                  <div className="mt-5 flex items-center justify-between gap-3 font-mono text-[11px] text-muted-foreground">
+                  <p className="mt-2 line-clamp-3 text-body text-muted-foreground">{article.description}</p>
+                  <div className="mt-5 flex items-center justify-between gap-3 font-mono text-label text-muted-foreground">
                     <span>
-                      {formatDate(article.date)} · {article.readingTime} min read
+                      {formatDate(article.date)} / {article.readingTime} min read
                     </span>
                     <ArrowUpRight size={14} className="text-muted-foreground transition-colors group-hover:text-primary" />
                   </div>

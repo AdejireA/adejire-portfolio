@@ -11,7 +11,7 @@ const links = [
 const Footer = () => (
   <footer className="section-rule mt-20">
     <div className="page-shell flex flex-col gap-5 py-7 sm:flex-row sm:items-center sm:justify-between">
-      <p className="text-xs text-muted-foreground">© {new Date().getFullYear()} Adejire Adegite. Built in public, one iteration at a time.</p>
+      <p className="text-ui text-muted-foreground">© {new Date().getFullYear()} Adejire Adegite. Built in public, one iteration at a time.</p>
       <div className="flex items-center gap-5">
         {links.map(({ icon: Icon, href, label }) => (
           <a key={label} href={href} target={label === "Email" ? undefined : "_blank"} rel={label === "Email" ? undefined : "noopener noreferrer"} aria-label={label} title={label} className="text-muted-foreground transition-colors hover:text-primary">

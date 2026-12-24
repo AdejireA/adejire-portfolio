@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { ArrowUpRight, Github } from "lucide-react";
+import HeadingText from "@/components/HeadingText";
 import Layout from "@/components/Layout";
 import { Link } from "react-router-dom";
 import { projects as featuredProjects } from "@/data/projects";
@@ -9,7 +10,7 @@ const archiveProjects = [
   {
     id: "solar-monitoring",
     title: "Solar Energy Monitoring System",
-    category: "Embedded systems · Energy",
+    category: "Embedded systems / Energy",
     status: "Built and tested",
     summary: "ESP32-based telemetry for an off-grid solar installation, monitoring solar generation, battery conditions, inverter load and panel temperature.",
     problem: "Off-grid installations often lack an independent way to observe energy flow and battery conditions without relying on reporting from the inverter or charge controller.",
@@ -21,7 +22,7 @@ const archiveProjects = [
   {
     id: "battery-anomaly-edge",
     title: "Battery Anomaly Detection at the Edge",
-    category: "Machine learning · Edge computing",
+    category: "Machine learning / Edge computing",
     status: "Research project",
     summary: "A lightweight, unsupervised approach to flagging unusual lithium-ion battery discharge behaviour on Raspberry Pi-class hardware.",
     problem: "Battery anomaly detection is difficult when labelled fault data is scarce and deployment hardware has limited compute.",
@@ -33,7 +34,7 @@ const archiveProjects = [
   {
     id: "agricultural-field-scout",
     title: "ROS 2 Agricultural Field Scout",
-    category: "Robotics · Simulation",
+    category: "Robotics / Simulation",
     status: "Final-year project",
     summary: "Simulation-based evaluation of a dual-mode agricultural scouting robot with autonomous navigation and manual override.",
     problem: "A field robot needs predictable handover between autonomous navigation and a human operator, plus a reliable stop response when commands disappear.",
@@ -92,13 +93,13 @@ const Projects = () => {
     <Layout>
       <section className="page-shell py-14 md:py-20">
         <p className="eyebrow mb-4">Selected work</p>
-        <h1 className="max-w-3xl text-4xl leading-tight md:text-5xl">Projects built to answer a question.</h1>
-        <p className="mt-5 max-w-2xl leading-7 text-muted-foreground">
+        <h1 className="max-w-3xl">Projects built to answer a question.</h1>
+        <p className="mt-5 max-w-2xl text-body text-muted-foreground">
           A mix of embedded systems, robotics simulation and applied machine learning. I try to document not only what worked, but also the limits of each result.
         </p>
 
-        <div className="mt-10 grid gap-5 md:grid-cols-3">{featuredProjects.map(project => <Link to={`/projects/${project.slug}`} key={project.slug} className="group overflow-hidden border border-border bg-card">{project.image && <div className="aspect-[4/3] overflow-hidden bg-secondary"><img className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" src={project.image} alt={project.imageAlt} loading="lazy"/></div>}<div className="p-5"><p className="eyebrow text-[10px]">{project.field}</p><h2 className="mt-2 text-xl">{project.title}</h2><p className="mt-2 text-sm leading-6 text-muted-foreground">{project.summary}</p><span className="mt-5 inline-flex items-center gap-2 text-sm text-primary">Read case study <ArrowUpRight size={15}/></span></div></Link>)}</div>
-        <h2 className="mt-16 text-xl">More projects</h2>
+        <div className="mt-10 grid gap-5 md:grid-cols-3">{featuredProjects.map(project => <Link to={`/projects/${project.slug}`} key={project.slug} className="group overflow-hidden border border-border bg-card">{project.image && <div className="aspect-[4/3] overflow-hidden bg-secondary"><img className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" src={project.image} alt={project.imageAlt} loading="lazy"/></div>}<div className="p-5"><p className="eyebrow">{project.field}</p><h2 className="mt-2"><HeadingText>{project.title}</HeadingText></h2><p className="mt-2 text-body text-muted-foreground">{project.summary}</p><span className="mt-5 inline-flex items-center gap-2 text-ui text-primary">Read case study <ArrowUpRight size={15}/></span></div></Link>)}</div>
+        <h2 className="mt-16">More projects</h2>
         <div className="mt-12 border-t border-border">
           {moreProjects.map((project, index) => {
             const isOpen = openProject === project.id;
@@ -109,13 +110,13 @@ const Projects = () => {
                   aria-expanded={isOpen}
                   onClick={() => setOpenProject(isOpen ? null : project.id)}
                 >
-                  <span className="font-mono text-xs text-muted-foreground">{String(index + 1).padStart(2, "0")}</span>
+                  <span className="font-mono text-label text-muted-foreground">{String(index + 1).padStart(2, "0")}</span>
                   <span>
-                    <span className="eyebrow block text-[10px]">{project.category}</span>
-                    <span className="mt-1 block text-xl font-medium transition-colors group-hover:text-primary">{project.title}</span>
-                    <span className="mt-2 block max-w-3xl text-sm leading-6 text-muted-foreground">{project.summary}</span>
+                    <span className="eyebrow block">{project.category}</span>
+                    <span className="mt-1 block font-display text-subhead font-bold tracking-[-0.02em] transition-colors group-hover:text-primary">{project.title}</span>
+                    <span className="mt-2 block max-w-3xl text-body text-muted-foreground">{project.summary}</span>
                   </span>
-                  <span className="font-mono text-[11px] text-muted-foreground sm:pt-1">{isOpen ? "− CLOSE" : "+ DETAILS"}</span>
+                  <span className="font-mono text-label text-muted-foreground sm:pt-1">{isOpen ? "− CLOSE" : "+ DETAILS"}</span>
                 </button>
 
                 {isOpen && (
@@ -124,20 +125,20 @@ const Projects = () => {
                     <div className="grid gap-5 md:grid-cols-3">
                       <div>
                         <h2 className="eyebrow mb-2">Problem</h2>
-                        <p className="text-sm leading-6 text-muted-foreground">{project.problem}</p>
+                        <p className="text-body text-muted-foreground">{project.problem}</p>
                       </div>
                       <div>
                         <h2 className="eyebrow mb-2">My work</h2>
-                        <p className="text-sm leading-6 text-muted-foreground">{project.contribution}</p>
+                        <p className="text-body text-muted-foreground">{project.contribution}</p>
                       </div>
                       <div>
                         <h2 className="eyebrow mb-2">Result & limits</h2>
-                        <p className="text-sm leading-6 text-muted-foreground">{project.result}</p>
+                        <p className="text-body text-muted-foreground">{project.result}</p>
                       </div>
                       <div className="md:col-span-3 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-4">
-                        <p className="font-mono text-xs leading-6 text-muted-foreground">{project.stack}</p>
+                        <p className="text-ui text-muted-foreground">{project.stack}</p>
                         {project.repo && (
-                          <a href={project.repo} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm text-primary hover:underline">
+                          <a href={project.repo} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-ui text-primary hover:underline">
                             <Github size={15} /> Source code <ArrowUpRight size={14} />
                           </a>
                         )}

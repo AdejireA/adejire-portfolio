@@ -32,8 +32,8 @@ const WritingArticle = () => {
       <Layout>
         <section className="page-shell py-24">
           <p className="eyebrow mb-4">Writing</p>
-          <h1 className="text-4xl">Article not found.</h1>
-          <p className="mt-4 max-w-xl text-sm leading-6 text-muted-foreground">
+          <h1>Article not found.</h1>
+          <p className="mt-4 max-w-xl text-body text-muted-foreground">
             This article doesn't exist, or hasn't been published yet.
           </p>
           <Link to="/writing" className="v2-text-link mt-8 inline-flex">
@@ -47,15 +47,15 @@ const WritingArticle = () => {
   return (
     <Layout>
       <article className="page-shell py-14 md:py-20">
-        <Link to="/writing" className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.1em] text-muted-foreground transition-colors hover:text-primary">
+        <Link to="/writing" className="inline-flex items-center gap-2 font-mono text-label uppercase tracking-[0.08em] text-muted-foreground transition-colors hover:text-primary">
           <ArrowLeft size={14} /> All writing
         </Link>
 
         <p className="eyebrow mb-4 mt-8">{article.category}</p>
-        <h1 className="max-w-3xl text-4xl leading-tight md:text-5xl">{article.title}</h1>
-        <div className="mt-5 flex flex-wrap items-center gap-3 font-mono text-[11px] text-muted-foreground">
+        <h1 className="max-w-3xl">{article.title}</h1>
+        <div className="mt-5 flex flex-wrap items-center gap-3 font-mono text-label text-muted-foreground">
           <time dateTime={article.date}>{formatDate(article.date)}</time>
-          <span>·</span>
+          <span>/</span>
           <span>{article.readingTime} min read</span>
         </div>
 
@@ -66,14 +66,14 @@ const WritingArticle = () => {
         )}
 
         <div
-          className="prose prose-invert mt-12 max-w-2xl prose-headings:font-display prose-headings:tracking-tight prose-a:text-primary prose-a:no-underline hover:prose-a:underline prose-code:text-primary prose-pre:border prose-pre:border-border prose-pre:bg-card prose-img:border prose-img:border-border"
+          className="prose prose-invert mt-12 max-w-2xl prose-a:text-primary prose-a:no-underline hover:prose-a:underline prose-code:text-primary prose-pre:border prose-pre:border-border prose-pre:bg-card prose-img:border prose-img:border-border"
           dangerouslySetInnerHTML={{ __html: html }}
         />
 
         {article.tags.length > 0 && (
           <div className="mt-12 flex flex-wrap gap-2 border-t border-border pt-6">
             {article.tags.map((tag) => (
-              <span key={tag} className="border border-border px-2.5 py-1 font-mono text-[11px] text-muted-foreground">
+              <span key={tag} className="border border-border px-2.5 py-1 font-mono text-label text-muted-foreground">
                 {tag}
               </span>
             ))}

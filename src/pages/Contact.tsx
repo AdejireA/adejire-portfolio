@@ -19,8 +19,8 @@ const Contact = () => {
   <Layout>
     <section className="page-shell py-14 md:py-20">
       <p className="eyebrow mb-4">Contact</p>
-      <h1 className="max-w-3xl text-4xl leading-tight md:text-5xl">Let’s talk about engineering.</h1>
-      <p className="mt-5 max-w-2xl leading-7 text-muted-foreground">
+      <h1 className="max-w-3xl">Let’s talk about engineering.</h1>
+      <p className="mt-5 max-w-2xl text-body text-muted-foreground">
         I’m open to conversations on robotics and autonomous systems, embedded systems and edge AI projects, research opportunities, and technical community initiatives.
       </p>
 
@@ -31,8 +31,8 @@ const Contact = () => {
               <span className="flex items-center gap-4">
                 <Icon size={17} strokeWidth={1.7} className="text-primary" />
                 <span>
-                  <span className="block text-sm text-foreground">{label}</span>
-                  <span className="mt-1 block text-xs text-muted-foreground">{value}</span>
+                  <span className="block text-body text-foreground">{label}</span>
+                  <span className="mt-1 block text-ui text-muted-foreground">{value}</span>
                 </span>
               </span>
               <ArrowUpRight size={15} className="text-muted-foreground transition-colors group-hover:text-primary" />
@@ -41,7 +41,7 @@ const Contact = () => {
         </div>
         <aside className="h-fit border-l border-border pl-5">
           <p className="eyebrow mb-4">Location</p>
-          <p className="flex items-center gap-2 text-sm text-foreground"><MapPin size={15} className="text-primary" /> Akure, Nigeria</p>
+          <p className="flex items-center gap-2 text-body text-foreground"><MapPin size={15} className="text-primary" /> Akure, Nigeria</p>
         </aside>
       </div>
     </section>

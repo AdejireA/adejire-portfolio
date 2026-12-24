@@ -1,5 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
+import HeadingText from "@/components/HeadingText";
 import Layout from "@/components/Layout";
 import { useSeo } from "@/hooks/useSeo";
 
@@ -64,33 +65,33 @@ const Research = () => {
   <Layout>
     <section className="page-shell py-14 md:py-20">
       <p className="eyebrow mb-4">Research</p>
-      <h1 className="max-w-3xl text-4xl leading-tight md:text-5xl">Research &amp; Exploration</h1>
-      <p className="mt-5 max-w-2xl leading-7 text-muted-foreground">
+      <h1 className="max-w-3xl">Research &amp; Exploration</h1>
+      <p className="mt-5 max-w-2xl text-body text-muted-foreground">
         My research interests lie at the intersection of robotics, intelligent control, embedded systems, and machine learning. I'm particularly interested in how autonomous systems can remain reliable when operating conditions, computing resources, and available information are limited.
       </p>
 
-      <h2 className="mt-16 text-xl">Research work</h2>
+      <h2 className="mt-16">Research work</h2>
       <div className="mt-10 border-t border-border">
         {researchEntries.map((entry, index) => (
           <article key={entry.id} className="grid gap-5 border-b border-border py-9 sm:grid-cols-[44px_minmax(0,1fr)]">
-            <span className="font-mono text-xs text-muted-foreground">{String(index + 1).padStart(2, "0")}</span>
+            <span className="font-mono text-label text-muted-foreground">{String(index + 1).padStart(2, "0")}</span>
             <div>
-              <p className="mb-2 font-mono text-xs leading-5 text-foreground/80">{entry.question}</p>
-              <h3 className="text-xl font-medium">{entry.title}</h3>
-              <p className="mt-2 font-mono text-[11px] text-muted-foreground">{entry.status}</p>
+              <p className="mb-2 text-body text-foreground/80">{entry.question}</p>
+              <h3><HeadingText>{entry.title}</HeadingText></h3>
+              <p className="mt-2 text-body text-muted-foreground">{entry.status}</p>
 
               <div className="mt-5 grid gap-5 md:grid-cols-3">
                 <div>
-                  <p className="eyebrow mb-2 text-[10px]">Contribution</p>
-                  <p className="text-sm leading-6 text-muted-foreground">{entry.contribution}</p>
+                  <p className="eyebrow mb-2">Contribution</p>
+                  <p className="text-body text-muted-foreground">{entry.contribution}</p>
                 </div>
                 <div>
-                  <p className="eyebrow mb-2 text-[10px]">Methodology</p>
-                  <p className="text-sm leading-6 text-muted-foreground">{entry.methodology}</p>
+                  <p className="eyebrow mb-2">Methodology</p>
+                  <p className="text-body text-muted-foreground">{entry.methodology}</p>
                 </div>
                 <div>
-                  <p className="eyebrow mb-2 text-[10px]">Findings &amp; status</p>
-                  <p className="text-sm leading-6 text-muted-foreground">{entry.findings}</p>
+                  <p className="eyebrow mb-2">Findings &amp; status</p>
+                  <p className="text-body text-muted-foreground">{entry.findings}</p>
                 </div>
               </div>
 
@@ -106,17 +107,17 @@ const Research = () => {
 
       <div className="mt-16">
         <p className="eyebrow mb-2">Research Interests</p>
-        <h2 className="text-xl">Questions I'm exploring.</h2>
-        <p className="mt-3 max-w-2xl text-sm leading-6 text-muted-foreground">
+        <h2>Questions I'm exploring.</h2>
+        <p className="mt-3 max-w-2xl text-body text-muted-foreground">
           Areas I'm interested in developing through further research.
         </p>
         <div className="mt-8 border-t border-border">
           {researchInterests.map(([number, title, detail]) => (
             <article key={number} className="grid gap-3 border-b border-border py-5 sm:grid-cols-[44px_minmax(0,1fr)] sm:gap-5">
-              <span className="font-mono text-xs text-muted-foreground">{number}</span>
+              <span className="font-mono text-label text-muted-foreground">{number}</span>
               <div>
-                <h3 className="text-lg">{title}</h3>
-                <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">{detail}</p>
+                <h3>{title}</h3>
+                <p className="mt-2 max-w-3xl text-body text-muted-foreground">{detail}</p>
               </div>
             </article>
           ))}
