@@ -4,7 +4,7 @@ import { ChevronDown, Menu, X } from "lucide-react";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "./ui/dropdown-menu";
 
 const navLinks = [
-  { label: "Work", path: "/projects" },
+  { label: "Projects", path: "/projects" },
   { label: "Research", path: "/research" },
   { label: "Experience", path: "/experience" },
   { label: "About", path: "/about" },
