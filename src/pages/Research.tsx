@@ -30,9 +30,9 @@ const researchEntries: ResearchEntry[] = [
     question: "Can a single ROS 2 control stack hand over predictably between autonomous navigation and a human operator, then stop reliably if its command stream disappears?",
     title: "ROS 2 Agricultural Robot: Control and Fail-Safe Evaluation",
     status: "Final-year project, simulation only.",
-    contribution: "Built the ROS 2 command-arbitration node and a repeatable Gazebo experiment harness, combining Nav2 autonomy, AMCL localisation, scripted manual interventions, and dead-man-timeout command-loss testing.",
-    methodology: "60 simulation trials across three conditions — reference autonomy, manual intervention, and command loss — in a Gazebo Harmonic crop-row environment, with results logged and analysed offline from CSV trial data.",
-    findings: "Mean command-loss-to-physical-stop time of 0.553 seconds across the 20 command-loss trials. The system remains simulation-only and has not been field-deployed or safety-certified.",
+    contribution: "Built the ROS 2 arbitration node for a simulated TurtleBot3 Waffle and a repeatable Gazebo experiment harness, combining Nav2 autonomy, AMCL localisation, scripted operator takeovers, and command-loss testing.",
+    methodology: "60 accepted simulation trials, 20 in each of three conditions — undisturbed, two operator takeovers, and loss of autonomous commands — in a simulated maize field in Gazebo Harmonic, analysed offline with one CSV row per trial.",
+    findings: "Mission time was 388.73\u00a0±\u00a01.49\u00a0s undisturbed and 431.57\u00a0±\u00a03.08\u00a0s with two takeovers (+11.0%). All 40 takeovers finished with no recorded rock contact. After command loss, the robot was at rest in 0.553\u00a0±\u00a00.018\u00a0s and travelled 0.177\u00a0±\u00a00.020\u00a0m. This is a simulation study, with no field trials or safety certification.",
     link: { label: "Read the full case study", to: "/projects/agricultural-field-scout" },
   },
   {

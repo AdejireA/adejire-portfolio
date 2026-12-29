@@ -1,4 +1,6 @@
 import gazeboFarmEnvironment from "@/assets/ros2-gazebo-topdown-environment.webp";
+import scoutingRoute from "@/assets/ros2-autonomous-scouting-route.webp";
+import interventionLocations from "@/assets/ros2-intervention-locations.webp";
 import batteryScoreDrift from "@/assets/battery-score-drift.webp";
 import batteryCleanFpr from "@/assets/battery-clean-fpr.webp";
 import solarInstalledSystem from "@/assets/solar-installed-system.webp";
@@ -10,21 +12,21 @@ export const projects: Project[] = [
   {
     slug: "agricultural-field-scout", title: "ROS 2 Agricultural Robot: Control and Fail-Safe Evaluation", field: "Robotics / Autonomous Systems", year: "2026",
     caseStudyTitle: "Experimental Evaluation of Traded Control and Command-Loss Fail-Safe Behaviour in a ROS 2 Agricultural Robot",
-    summary: "A simulation-based study of autonomous navigation, manual control handovers, and command-loss safety in a ROS 2 agricultural robot, evaluated through repeatable experiments in Gazebo.",
+    summary: "ROS 2 traded control between an operator and Nav2, with a stop on command loss, evaluated in a simulated maize field.",
     challenge: "A field robot must navigate crop rows while allowing an operator to intervene without competing motion commands. It must also stop when the autonomous command stream is lost.",
-    contribution: "Built the ROS 2 command-arbitration node and repeatable experiment harness. Integrated Nav2, AMCL localisation, scripted manual interventions, and command-loss testing in Gazebo Harmonic.",
-    outcome: "The final evaluation contains 60 simulation trials across reference, manual-intervention and command-loss conditions. The final trial summary records a mean command-loss-to-physical-stop time of 0.553 seconds across the 20 command-loss trials.",
-    resultsSource: "https://github.com/AdejireA/ros2-farm-scout-FYP/blob/phase-b-redesign/results/final/trial_summary.csv",
-    limitations: "Simulation only; not a field-deployed or safety-certified robot. Earlier development charts in analysis_output are not the final A/B/C evaluation.",
+    contribution: "Built the ROS 2 arbitration node that decides whether the operator or Nav2 controls a simulated TurtleBot3 Waffle, and the scripts that ran and analysed the trials. Set up Nav2, AMCL localisation, scripted operator takeovers and command-loss tests in a maize field in Gazebo Harmonic.",
+    outcome: "The evaluation has 60 accepted simulation trials, 20 per condition: undisturbed, two operator takeovers, and loss of autonomous commands. Mission time was 388.73\u00a0±\u00a01.49\u00a0s undisturbed and 431.57\u00a0±\u00a03.08\u00a0s with two takeovers (+11.0%). All 40 takeovers finished with no recorded rock contact. After command loss, the robot was at rest in 0.553\u00a0±\u00a00.018\u00a0s and travelled 0.177\u00a0±\u00a00.020\u00a0m. Values are mean ± sample standard deviation.",
+    resultsSource: "https://github.com/AdejireA/ros2-field-robot-traded-control/blob/main/results/final/trial_summary.csv",
+    limitations: "This is a simulation study, with no field trials or safety certification. A program took the operator's place so that every takeover followed the same procedure, so human operators were not tested. Nav2 planned on a saved map and did not avoid obstacles missing from it.",
     stack: ["ROS 2 Jazzy", "Nav2", "AMCL", "Gazebo Harmonic", "Python"],
-    repo: "https://github.com/AdejireA/ros2-farm-scout-FYP/tree/phase-b-redesign",
+    repo: "https://github.com/AdejireA/ros2-field-robot-traded-control",
     // Unlabelled Gazebo screenshot (Figure 3.4) extracted from Adejire_Final_FYP_Report.pdf,
     // embedded image object X196 (624 x 672).
     image: gazeboFarmEnvironment,
     imageAlt: "Top-down Gazebo simulation view of the agricultural field showing five crop rows, two rock obstacles, and the robot at the lower-left headland",
-    navigationImage: "https://raw.githubusercontent.com/AdejireA/ros2-farm-scout-FYP/phase-b-redesign/results/final/figures/Figure_3_6_autonomous_scouting_route.png",
+    navigationImage: scoutingRoute,
     navigationAlt: "Waypoint diagram of the autonomous scouting route through the simulated agricultural field",
-    secondaryImage: "https://raw.githubusercontent.com/AdejireA/ros2-farm-scout-FYP/phase-b-redesign/results/final/figures/Figure_3_10_intervention_locations.png",
+    secondaryImage: interventionLocations,
     secondaryAlt: "Manual intervention locations in the simulated field"
   },
   {
